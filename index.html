@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:#f4f7fc;
+        }
+
+        .hero{
+            background:linear-gradient(135deg,#0d6efd,#0a58ca);
+            color:white;
+            border-radius:15px;
+            padding:50px;
+            margin-top:30px;
+        }
+
+        .feature-card{
+            transition:.3s;
+        }
+
+        .feature-card:hover{
+            transform:translateY(-8px);
+        }
+
+        footer{
+            margin-top:50px;
+            padding:20px;
+            text-align:center;
+            color:gray;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="/">
+📚 Library Management System
+</a>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<!-- Flash Message -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<div class="alert alert-{{category}} alert-dismissible fade show mt-3">
+
+{{message}}
+
+<button class="btn-close" data-bs-dismiss="alert"></button>
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<!-- Hero Section -->
+
+<div class="hero shadow">
+
+<h1 class="display-5 fw-bold">
+📖 Welcome to Library Management System
+</h1>
+
+<p class="lead mt-3">
+Manage your library books quickly and efficiently using this digital system.
+</p>
+
+<a href="/add" class="btn btn-light btn-lg mt-3">
+➕ Add Book
+</a>
+
+<a href="/books" class="btn btn-warning btn-lg mt-3 ms-2">
+📚 View Books
+</a>
+
+</div>
+<div class="row mt-4">
+    <div class="col-md-4 mx-auto">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h1 class="display-4 text-primary">{{ total_books }}</h1>
+                <h5>📚 Total Books</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+
+<div class="row mt-5">
+
+<div class="col-md-3">
+
+<div class="card feature-card shadow text-center">
+
+<div class="card-body">
+
+<h1>➕</h1>
+
+<h5>Add Books</h5>
+
+<p>Add new books into the library database.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card feature-card shadow text-center">
+
+<div class="card-body">
+
+<h1>📚</h1>
+
+<h5>View Books</h5>
+
+<p>Display all available books.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card feature-card shadow text-center">
+
+<div class="card-body">
+
+<h1>✏️</h1>
+
+<h5>Update</h5>
+
+<p>Edit book details anytime.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card feature-card shadow text-center">
+
+<div class="card-body">
+
+<h1>🗑️</h1>
+
+<h5>Delete</h5>
+
+<p>Remove books from the library.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<hr>
+
+<h6>Library Management System</h6>
+
+<p>Developed by <strong>Onkar Andhale</strong> | MSC I Minor Project</p>
+
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
